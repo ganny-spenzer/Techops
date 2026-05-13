@@ -1,0 +1,38 @@
+{
+  "family": "background-api-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "EXECUTION_ROLE_ARN_PLACEHOLDER",
+  "taskRoleArn": "TASK_ROLE_ARN_PLACEHOLDER",
+  "containerDefinitions": [
+    {
+      "name": "background-job",
+      "image": "ECR_IMAGE_PLACEHOLDER",
+      "essential": true,
+      "environment": [
+        {
+          "name": "AWS_REGION",
+          "value": "us-east-1"
+        },
+        {
+          "name": "KINESIS_STREAM_NAME",
+          "value": "zeb.mapping.stream"
+        },
+        {
+          "name": "DYNAMODB_TABLE",
+          "value": "processed-data"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/opx-eus1-backgroundjob-dev",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "background-job"
+        }
+      }
+    }
+  ]
+}

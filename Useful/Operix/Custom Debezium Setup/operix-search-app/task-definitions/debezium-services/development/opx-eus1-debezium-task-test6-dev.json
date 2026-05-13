@@ -1,0 +1,47 @@
+{
+  "family": "opx-eus1-debezium-task-test6-dev",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "3072",
+  "executionRoleArn": "EXECUTION_ROLE_ARN_PLACEHOLDER",
+  "taskRoleArn": "TASK_ROLE_ARN_PLACEHOLDER",
+  "containerDefinitions": [
+    {
+      "name": "debezium-cdc",
+      "image": "ECR_IMAGE_PLACEHOLDER",
+      "essential": true,
+      "environment": [
+        { "name": "S3_CONFIG_BUCKET", "value": "S3_BUCKET_PLACEHOLDER" },
+        { "name": "S3_CONFIG_KEY", "value": "debezium/test6/application.properties" },
+        { "name": "AWS_REGION", "value": "us-east-1" },
+        { "name": "KINESIS_STREAM_NAME", "value": "opx-eus1-kinesis-stream-dev" },
+        { "name": "TOPIC_PREFIX", "value": "test6" },
+        { "name": "SNAPSHOT_MODE", "value": "initial" },
+        { "name": "DB_PORT", "value": "3306" }
+      ],
+      "secrets": [
+        {
+          "name": "DB_USERNAME",
+          "valueFrom": "RDS_SECRET_ARN_PLACEHOLDER:DB_USERNAME::"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "RDS_SECRET_ARN_PLACEHOLDER:DB_PASSWORD::"
+        },
+        {
+          "name": "DB_HOSTNAME",
+          "valueFrom": "RDS_SECRET_ARN_PLACEHOLDER:DB_HOSTNAME_TEST6::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/opx-eus1-debezium-test6-dev",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "debezium-test6"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+﻿{
+  "family": "search-api-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "EXECUTION_ROLE_ARN_PLACEHOLDER",
+  "taskRoleArn": "TASK_ROLE_ARN_PLACEHOLDER",
+  "containerDefinitions": [
+    {
+      "name": "search-api",
+      "image": "ECR_IMAGE_PLACEHOLDER",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "ENVIRONMENT", "value": "development"},
+        {"name": "HOST", "value": "0.0.0.0"},
+        {"name": "PORT", "value": "8000"},
+        {"name": "CORS_ALLOWED_ORIGINS", "value": "https://*.private.mobiletechtool.com,http://localhost:3000"},
+        {"name": "OPENSEARCH_HOST", "value": "vpc-opx-eus1-opensearch-dev-u524mwgrgyuuaz367zzuih6lkm.us-east-1.es.amazonaws.com"},
+        {"name": "OPENSEARCH_LOCATIONS_INDEX", "value": "opensearch_dev_locations"},
+        {"name": "OPENSEARCH_WORKORDERS_INDEX", "value": "opensearch_dev_work_orders"},
+        {"name": "OPENSEARCH_QUOTES_INDEX", "value": "opensearch_dev_quotes"},
+        {"name": "OPENSEARCH_JOBS_INDEX", "value": "opensearch_dev_jobs"},
+        {"name": "OPENSEARCH_INVOICES_INDEX", "value": "opensearch_dev_invoices"},
+        {"name": "OPENSEARCH_AGREEMENTS_INDEX", "value": "opensearch_dev_agreements"},
+        {"name": "OPENSEARCH_EMPLOYEES_INDEX", "value": "opensearch_dev_employees"},
+        {"name": "OPENSEARCH_CUSTOMER_PO_INDEX", "value": "opensearch_dev_customer_po"},
+        {"name": "OPENSEARCH_EQUIPMENTS_INDEX", "value": "opensearch_dev_equipments"},
+        {"name": "OPENSEARCH_ASSIGNMENTS_INDEX", "value": "opensearch_dev_assignments"},
+        {"name": "OPENSEARCH_CLIENTS_INDEX", "value": "opensearch_dev_clients"},
+        {"name": "OPENSEARCH_PURCHASE_ORDERS_INDEX", "value": "opensearch_dev_purchase_orders"},
+        {"name": "TOKEN_SECRET_NAME", "value": "opx-eus1-secret-token-dev"},
+        {"name": "OPENSEARCH_SECRET_NAME", "value": "opx-eus1-secret-opensearch-master-dev"},
+        {"name": "REGION", "value": "us-east-1"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/opx-eus1-searchapi-dev",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "search-api"
+        }
+      }
+    }
+  ]
+}

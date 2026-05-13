@@ -1,0 +1,53 @@
+{
+  "family": "opx-eus1-debezium-task-east1customer5-prod",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "2048",
+  "memory": "4096",
+  "executionRoleArn": "EXECUTION_ROLE_ARN_PLACEHOLDER",
+  "taskRoleArn": "TASK_ROLE_ARN_PLACEHOLDER",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "ephemeralStorage": {
+    "sizeInGiB": 20
+  },
+  "containerDefinitions": [
+    {
+      "name": "debezium",
+      "image": "ECR_IMAGE_PLACEHOLDER",
+      "essential": true,
+      "environment": [
+        { "name": "S3_CONFIG_BUCKET", "value": "S3_BUCKET_PLACEHOLDER" },
+        { "name": "S3_CONFIG_KEY", "value": "debezium/east1customer5/application.properties" },
+        { "name": "AWS_REGION", "value": "us-east-1" },
+        { "name": "KINESIS_STREAM_NAME", "value": "opx-eus1-kinesis-stream-prod" },
+        { "name": "TOPIC_PREFIX", "value": "east1customer5" },
+        { "name": "DB_PORT", "value": "3306" }
+      ],
+      "secrets": [
+        {
+          "name": "DB_USERNAME",
+          "valueFrom": "RDS_SECRET_ARN_PLACEHOLDER:username::"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "RDS_SECRET_ARN_PLACEHOLDER:password::"
+        },
+        {
+          "name": "DB_HOSTNAME",
+          "valueFrom": "RDS_SECRET_ARN_PLACEHOLDER:DB_HOSTNAME_EAST1CUSTOMER5::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/opx-eus1-debezium-east1customer5-prod",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "debezium-east1customer5"
+        }
+      }
+    }
+  ]
+}
